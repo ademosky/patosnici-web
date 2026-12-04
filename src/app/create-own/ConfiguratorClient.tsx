@@ -269,11 +269,13 @@ export default function ConfiguratorClient({ initialVehicles }: { initialVehicle
             {/* Border color */}
             <div className={`rounded-2xl border p-4 sm:p-6 ${step === "border" ? "border-red-600/40 bg-[#111]" : "border-zinc-800 bg-[#0d0d0d]"}`}>
               <h2 className="mb-4 sm:mb-5 flex items-center gap-2 sm:gap-3 text-base sm:text-lg font-black uppercase text-white"><StepDot n={3} active={step === "border"} />{stepLabels.border}</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              {/* Five options now: three across on a phone leaves two even rows instead
+                  of a lonely tile, and five across on wider screens fills the row. */}
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3">
                 {BORDER_COLORS.map((c) => (
-                  <button type="button" key={c.id} onClick={() => selectBorder(c)} className={`rounded-xl border p-4 text-center transition ${config.borderColor.id === c.id ? "border-red-600 bg-black ring-1 ring-red-600/30" : "border-zinc-700 bg-[#1a1a1a] hover:border-red-600/50"}`}>
-                    <div className="mx-auto mb-2 sm:mb-3 h-10 sm:h-14 w-full rounded-lg border border-zinc-600" style={{ backgroundColor: c.hex }} />
-                    <span className="text-xs sm:text-sm font-semibold text-white">{lang === "sq" ? c.label_sq : c.label_mk}</span>
+                  <button type="button" key={c.id} onClick={() => selectBorder(c)} className={`rounded-xl border p-2.5 sm:p-4 text-center transition ${config.borderColor.id === c.id ? "border-red-600 bg-black ring-1 ring-red-600/30" : "border-zinc-700 bg-[#1a1a1a] hover:border-red-600/50"}`}>
+                    <div className="mx-auto mb-2 h-9 sm:h-14 w-full rounded-lg border border-zinc-600" style={{ backgroundColor: c.hex }} />
+                    <span className="block truncate text-[11px] sm:text-sm font-semibold text-white">{lang === "sq" ? c.label_sq : c.label_mk}</span>
                   </button>
                 ))}
               </div>
