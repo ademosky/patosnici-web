@@ -24,6 +24,7 @@ export type BorderColor = {
 
 export const BORDER_COLORS: BorderColor[] = [
   { id: "black", label_mk: "Црна", label_sq: "E zezë", hex: "#1a1a1a" },
+  { id: "grey", label_mk: "Сива", label_sq: "Gri", hex: "#9a9a9a" },
   { id: "red", label_mk: "Црвена", label_sq: "E kuqe", hex: "#dc2626" },
   { id: "blue", label_mk: "Сина", label_sq: "Blu", hex: "#2563eb" },
   { id: "cream", label_mk: "Крем", label_sq: "Krem", hex: "#e8dcc4" },
